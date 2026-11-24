@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import ProviderLayout from "../../Components/provider/ProviderLayout";
 import "./ProviderBookings.css";
@@ -7,6 +6,25 @@ const ProviderBookings = ({ onLogout }) => {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  // FORMAT DATE WITHOUT UTC DAY-SHIFT
+  const formatDate = (date) => {
+    if (!date) return "Not specified";
+
+    const parsedDate = new Date(
+      String(date).slice(0, 10) + "T00:00:00"
+    );
+
+    if (Number.isNaN(parsedDate.getTime())) {
+      return String(date);
+    }
+
+    return parsedDate.toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  };
 
   // FETCH PROVIDER BOOKINGS
   const fetchBookings = async () => {
@@ -110,20 +128,33 @@ const ProviderBookings = ({ onLogout }) => {
                 <p><strong>Customer:</strong> {booking.customer_name}</p>
                 <p><strong>Phone:</strong> {booking.phone}</p>
                 <p><strong>Address:</strong> {booking.address}</p>
-                <p><strong>Date:</strong> {booking.booking_date}</p>
-                <p><strong>Time:</strong> {booking.booking_time}</p>
+                <p><strong>Date:</strong> {formatDate(booking.booking_date)}</p>
+                <p><strong>Time:</strong> {booking.booking_time || "Not specified"}</p>
                 <p><strong>Status:</strong> {booking.status}</p>
 
                 <div className="booking-actions">
 
                   {booking.status === "Pending" && (
-                    <button
-                      onClick={() =>
-                        updateBookingStatus(booking.id, "Confirmed")
-                      }
-                    >
-                      Accept Booking
-                    </button>
+                    <>
+                      <button
+                        onClick={() =>
+                          updateBookingStatus(booking.id, "Confirmed")
+                        }
+                      >
+                        Accept Booking
+                      </button>
+
+                      <button
+                        className="reject-btn"
+                        onClick={() => {
+                          if (window.confirm("Are you sure you want to reject this booking?")) {
+                            updateBookingStatus(booking.id, "Cancelled");
+                          }
+                        }}
+                      >
+                        Reject Booking
+                      </button>
+                    </>
                   )}
 
                   {booking.status === "Confirmed" && (

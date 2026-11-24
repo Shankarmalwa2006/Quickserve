@@ -1,5 +1,4 @@
-
-import { Star, Clock, MapPin } from "lucide-react";
+import { Star, Clock } from "lucide-react";
 
 function ServiceCard({ service, onBook }) {
   const Icon = service.icon;
@@ -21,8 +20,7 @@ function ServiceCard({ service, onBook }) {
 
         <div className="service-card-meta">
           <span>
-            <Star size={15} /> {service.rating}
-            ({service.reviews})
+            <Star size={15} /> {service.rating} ({service.reviews})
           </span>
 
           <span>

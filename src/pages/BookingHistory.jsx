@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import {
   CalendarDays,
@@ -18,38 +17,73 @@ const BookingHistory = () => {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [cancellingId, setCancellingId] = useState(null);
+
+  const fetchBookings = async () => {
+    try {
+      const token = localStorage.getItem("quickserve-token");
+
+      const response = await fetch(
+        "http://localhost:5000/api/bookings",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Failed to fetch bookings");
+      }
+
+      setBookings(result.bookings || []);
+    } catch (err) {
+      console.error("History error:", err);
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchBookings = async () => {
-      try {
-        const token = localStorage.getItem("quickserve-token");
-
-        const response = await fetch(
-          "http://localhost:5000/api/bookings",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
-
-        const result = await response.json();
-
-        if (!response.ok) {
-          throw new Error(result.message || "Failed to fetch bookings");
-        }
-
-        setBookings(result.bookings || []);
-      } catch (err) {
-        console.error("History error:", err);
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
     fetchBookings();
   }, []);
+
+  const handleCancelBooking = async (bookingId) => {
+    const confirmCancel = window.confirm(
+      "Are you sure you want to cancel this booking?"
+    );
+    if (!confirmCancel) return;
+
+    try {
+      setCancellingId(bookingId);
+      const token = localStorage.getItem("quickserve-token");
+
+      const response = await fetch(
+        `http://localhost:5000/api/bookings/${bookingId}/cancel`,
+        {
+          method: "PATCH",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Failed to cancel booking");
+      }
+
+      await fetchBookings();
+    } catch (err) {
+      alert(err.message);
+    } finally {
+      setCancellingId(null);
+    }
+  };
 
   const getStatus = (status) => {
     const value = (status || "Pending").toLowerCase();
@@ -223,6 +257,8 @@ const BookingHistory = () => {
           <div className="history-booking-list">
             {bookings.map((booking) => {
               const status = getStatus(booking.status);
+              const isPending =
+                (booking.status || "Pending").toLowerCase() === "pending";
 
               return (
                 <div className="history-booking-card" key={booking.id}>
@@ -285,9 +321,22 @@ const BookingHistory = () => {
                     <span>
                       Customer: <strong>{booking.customer_name}</strong>
                     </span>
-                    <span className="booking-reference">
-                      QuickServe Booking
-                    </span>
+
+                    {isPending ? (
+                      <button
+                        className="cancel-booking-btn"
+                        disabled={cancellingId === booking.id}
+                        onClick={() => handleCancelBooking(booking.id)}
+                      >
+                        {cancellingId === booking.id
+                          ? "Cancelling..."
+                          : "Cancel Booking"}
+                      </button>
+                    ) : (
+                      <span className="booking-reference">
+                        QuickServe Booking
+                      </span>
+                    )}
                   </div>
 
                 </div>
