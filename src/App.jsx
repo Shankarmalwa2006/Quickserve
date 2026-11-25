@@ -43,7 +43,8 @@
     import AddService from "./pages/provider/AddService";
     import MyServices from "./pages/provider/MyServices";
 import ProviderBookings from "./pages/provider/ProviderBookings";
-
+import Profile from "./pages/Profile.jsx";
+import ProviderProfile from "./pages/provider/ProviderProfile.jsx";
   
   
   function App() {
@@ -505,6 +506,22 @@ const bookingData = {
               <Route
               path="/provider/bookings"
               element={<ProviderBookings onLogout={handleLogout} />}
+              />
+
+              <Route
+              path="/profile"
+              element={<Profile user={user} setUser={setUser} />}
+              />
+
+              <Route
+              path="/provider/profile"
+              element={
+              <ProviderProfile
+              onLogout={handleLogout}
+              user={user}
+              setUser={setUser}
+              />
+              }
               />
 
           </Routes>
