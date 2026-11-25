@@ -156,6 +156,19 @@ import ProviderProfile from "./pages/provider/ProviderProfile.jsx";
   fetchServices();
 }, []);
 
+const [ratingMap, setRatingMap] = useState({});
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/reviews")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && data.ratingMap) {
+          setRatingMap(data.ratingMap);
+        }
+      })
+      .catch((err) => console.error("Failed to fetch service ratings:", err));
+  }, []);
+
     // Open authentication modal
   const openAuth = (mode = "login", role = "customer") => {
     setAuthMode(mode);
@@ -523,6 +536,11 @@ const bookingData = {
               />
               }
               />
+
+              <Route
+  path="/admin/dashboard"
+  element={user?.role === "admin" ? <AdminDashboard /> : <Navigate to="/" replace />}
+/>
 
           </Routes>
 

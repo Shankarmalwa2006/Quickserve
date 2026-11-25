@@ -17,14 +17,16 @@ function Navbar({
   user,
   handleLogout,
 }) {
+  const closeMobileMenu = () => setMobileMenuOpen(false);
+
   return (
     <header className="navbar">
-            <NavLink
+      <NavLink
         to="/"
         className="brand"
         aria-label="QuickServe home"
-        onClick={() => setMobileMenuOpen(false)}
-        >
+        onClick={closeMobileMenu}
+      >
         <span className="brand-icon">
           <Wrench size={23} strokeWidth={2.5} />
         </span>
@@ -32,26 +34,25 @@ function Navbar({
         <span className="brand-name">
           Quick<span>Serve</span>
         </span>
+      </NavLink>
+
+      <nav className={`nav-links ${mobileMenuOpen ? "nav-open" : ""}`}>
+        <NavLink to="/" onClick={closeMobileMenu}>
+          Home
         </NavLink>
-        <nav className={`nav-links ${mobileMenuOpen ? "nav-open" : ""}`}>
-      <NavLink to="/" onClick={() => setMobileMenuOpen(false)}>
-        Home
-      </NavLink>
 
-      <NavLink to="/services" onClick={() => setMobileMenuOpen(false)}>
-        Explore
-      </NavLink>
+        <NavLink to="/services" onClick={closeMobileMenu}>
+          Explore
+        </NavLink>
 
-      <Link to="/#how-it-works" onClick={() => setMobileMenuOpen(false)}>
-        How It Works
-      </Link>
+        <Link to="/#how-it-works" onClick={closeMobileMenu}>
+          How It Works
+        </Link>
 
-      <Link to="/#about" onClick={() => setMobileMenuOpen(false)}>
-        About
-      </Link>
-
-      
-    </nav>
+        <Link to="/#about" onClick={closeMobileMenu}>
+          About
+        </Link>
+      </nav>
 
       <div className="nav-actions">
         <button
@@ -66,83 +67,127 @@ function Navbar({
           } mode`}
         >
           {theme === "light" ? <Moon size={19} /> : <Sun size={19} />}
-
           <span>{theme === "light" ? "Dark" : "Light"}</span>
         </button>
 
-          <Link to="/services" className="button button-primary nav-book">
-          Book a Service
+        {(!user || user.role === "customer") && (
+          <Link
+            to="/services"
+            className="button button-primary nav-book"
+            onClick={closeMobileMenu}
+          >
+            Book a Service
           </Link>
+        )}
 
         <div className="auth-nav-actions">
-        {user ? (
-          <>
-            <span className="auth-nav-login">
-              Hi, {user.full_name.split(" ")[0]}
-            </span>
+          {user ? (
+            <>
+              <Link
+                to="/profile"
+                className="auth-nav-login"
+                onClick={closeMobileMenu}
+                title="View My Profile"
+              >
+                Hi, {user.full_name?.split(" ")[0]}
+              </Link>
 
-                {user.role === "provider" ? (
-            <Link
-              to="/provider/dashboard"
-              className="my-bookings-link"
-            >
-              Provider Dashboard
-            </Link>
-          ) : user.role === "admin" ? (
-            <Link
-              to="/admin/dashboard"
-              className="my-bookings-link"
-            >
-              Admin Dashboard
-            </Link>
+              {user.role === "provider" ? (
+                <>
+                  <Link
+                    to="/provider/dashboard"
+                    className="my-bookings-link"
+                    onClick={closeMobileMenu}
+                  >
+                    Dashboard
+                  </Link>
+                  <Link
+                    to="/profile"
+                    className="my-bookings-link"
+                    onClick={closeMobileMenu}
+                  >
+                    My Profile
+                  </Link>
+                </>
+              ) : user.role === "admin" ? (
+                <Link
+                  to="/admin/dashboard"
+                  className="my-bookings-link"
+                  onClick={closeMobileMenu}
+                >
+                  Admin Dashboard
+                </Link>
+              ) : (
+                <>
+                  <Link
+                    to="/my-bookings"
+                    className="my-bookings-link"
+                    onClick={closeMobileMenu}
+                  >
+                    My Bookings
+                  </Link>
+                  <Link
+                    to="/profile"
+                    className="my-bookings-link"
+                    onClick={closeMobileMenu}
+                  >
+                    My Profile
+                  </Link>
+                </>
+              )}
+
+              <button
+                type="button"
+                className="auth-nav-signup"
+                onClick={() => {
+                  closeMobileMenu();
+                  handleLogout();
+                }}
+              >
+                Logout
+              </button>
+            </>
           ) : (
-            <Link
-              to="/my-bookings"
-              className="my-bookings-link"
-            >
-              My Bookings
-            </Link>
+            <>
+              <button
+                type="button"
+                className="auth-nav-login"
+                onClick={() => openAuth("login", "customer")}
+              >
+                Login
+              </button>
+
+              <button
+                type="button"
+                className="auth-nav-signup"
+                onClick={() => openAuth("signup", "customer")}
+              >
+                Sign Up
+              </button>
+
+              <button
+                type="button"
+                className="auth-provider-link"
+                onClick={() => openAuth("signup", "provider")}
+              >
+                <BriefcaseBusiness size={16} />
+                <span>Become a Provider</span>
+              </button>
+            </>
           )}
-
-            <button
-              type="button"
-              className="auth-nav-signup"
-              onClick={handleLogout}
-            >
-              Logout
-            </button>
-          </>
-        ) : (
-          <>
-            <button
-              type="button"
-              className="auth-nav-login"
-              onClick={() => openAuth("login", "customer")}
-            >
-              Login
-            </button>
-
-            <button
-              type="button"
-              className="auth-nav-signup"
-              onClick={() => openAuth("signup", "customer")}
-            >
-              Sign Up
-            </button>
-
-            <button
-              type="button"
-              className="auth-provider-link"
-              onClick={() => openAuth("signup", "provider")}
-            >
-              <BriefcaseBusiness size={16} />
-              <span>Become a Provider</span>
-            </button>
-          </>
-        )}
         </div>
+
+        <button
+          type="button"
+          className="mobile-menu-toggle"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          aria-label="Toggle navigation menu"
+        >
+          {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
       </div>
     </header>
   );
 }
+
 export default Navbar;

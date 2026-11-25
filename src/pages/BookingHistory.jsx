@@ -10,35 +10,49 @@ import {
   XCircle,
   ArrowRight,
   Wrench,
+  Star,
 } from "lucide-react";
 import "./BookingHistory.css";
 
 const BookingHistory = () => {
   const [bookings, setBookings] = useState([]);
+  const [reviewedBookings, setReviewedBookings] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [cancellingId, setCancellingId] = useState(null);
 
-  const fetchBookings = async () => {
+  // Review form state
+  const [activeReviewId, setActiveReviewId] = useState(null);
+  const [ratingValue, setRatingValue] = useState(5);
+  const [commentText, setCommentText] = useState("");
+  const [submittingReview, setSubmittingReview] = useState(false);
+
+  const fetchBookingsAndReviews = async () => {
     try {
       const token = localStorage.getItem("quickserve-token");
 
-      const response = await fetch(
-        "http://localhost:5000/api/bookings",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const [bookingsRes, reviewsRes] = await Promise.all([
+        fetch("http://localhost:5000/api/bookings", {
+          headers: { Authorization: `Bearer ${token}` },
+        }),
+        fetch("http://localhost:5000/api/reviews"),
+      ]);
 
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.message || "Failed to fetch bookings");
+      const bookingsData = await bookingsRes.json();
+      if (!bookingsRes.ok) {
+        throw new Error(bookingsData.message || "Failed to fetch bookings");
       }
 
-      setBookings(result.bookings || []);
+      setBookings(bookingsData.bookings || []);
+
+      if (reviewsRes.ok) {
+        const reviewsData = await reviewsRes.json();
+        const reviewedMap = {};
+        (reviewsData.reviews || []).forEach((rev) => {
+          reviewedMap[rev.booking_id] = rev;
+        });
+        setReviewedBookings(reviewedMap);
+      }
     } catch (err) {
       console.error("History error:", err);
       setError(err.message);
@@ -48,7 +62,7 @@ const BookingHistory = () => {
   };
 
   useEffect(() => {
-    fetchBookings();
+    fetchBookingsAndReviews();
   }, []);
 
   const handleCancelBooking = async (bookingId) => {
@@ -65,23 +79,60 @@ const BookingHistory = () => {
         `http://localhost:5000/api/bookings/${bookingId}/cancel`,
         {
           method: "PATCH",
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+          headers: { Authorization: `Bearer ${token}` },
         }
       );
 
       const result = await response.json();
-
       if (!response.ok) {
         throw new Error(result.message || "Failed to cancel booking");
       }
 
-      await fetchBookings();
+      await fetchBookingsAndReviews();
     } catch (err) {
       alert(err.message);
     } finally {
       setCancellingId(null);
+    }
+  };
+
+  const openReviewBox = (bookingId) => {
+    setActiveReviewId(bookingId);
+    setRatingValue(5);
+    setCommentText("");
+  };
+
+  const handleSubmitReview = async (e, bookingId) => {
+    e.preventDefault();
+    try {
+      setSubmittingReview(true);
+      const token = localStorage.getItem("quickserve-token");
+
+      const response = await fetch("http://localhost:5000/api/reviews", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          booking_id: bookingId,
+          rating: ratingValue,
+          comment: commentText,
+        }),
+      });
+
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.message || "Failed to submit review");
+      }
+
+      setActiveReviewId(null);
+      setCommentText("");
+      await fetchBookingsAndReviews();
+    } catch (err) {
+      alert(err.message);
+    } finally {
+      setSubmittingReview(false);
     }
   };
 
@@ -122,10 +173,7 @@ const BookingHistory = () => {
   const formatDate = (date) => {
     if (!date) return "Not specified";
 
-    const parsedDate = new Date(
-      String(date).slice(0, 10) + "T00:00:00"
-    );
-
+    const parsedDate = new Date(String(date).slice(0, 10) + "T00:00:00");
     if (Number.isNaN(parsedDate.getTime())) {
       return String(date);
     }
@@ -163,9 +211,7 @@ const BookingHistory = () => {
           <XCircle size={38} />
           <h2>Unable to load bookings</h2>
           <p>{error}</p>
-          <button onClick={() => window.location.reload()}>
-            Try Again
-          </button>
+          <button onClick={() => window.location.reload()}>Try Again</button>
         </div>
       </div>
     );
@@ -174,17 +220,11 @@ const BookingHistory = () => {
   return (
     <div className="booking-history-page">
       <div className="history-container">
-
-        {/* PAGE HEADER */}
         <div className="history-header">
           <div>
-            <span className="history-eyebrow">
-              YOUR ACTIVITY
-            </span>
+            <span className="history-eyebrow">YOUR ACTIVITY</span>
             <h1>My Bookings</h1>
-            <p>
-              Keep track of your services and booking updates.
-            </p>
+            <p>Keep track of your services and booking updates.</p>
           </div>
 
           <div className="history-header-icon">
@@ -192,9 +232,7 @@ const BookingHistory = () => {
           </div>
         </div>
 
-        {/* STATISTICS */}
         <div className="history-stats">
-
           <div className="history-stat-card">
             <div className="stat-icon blue">
               <ClipboardList size={22} />
@@ -224,10 +262,8 @@ const BookingHistory = () => {
               <h2>{completedBookings}</h2>
             </div>
           </div>
-
         </div>
 
-        {/* BOOKING LIST */}
         <div className="history-section-heading">
           <div>
             <h2>Recent Bookings</h2>
@@ -246,10 +282,10 @@ const BookingHistory = () => {
             </div>
             <h2>No bookings yet</h2>
             <p>
-              You haven't booked any services yet.
-              Explore our services and book your first appointment!
+              You haven't booked any services yet. Explore our services and book
+              your first appointment!
             </p>
-            <button onClick={() => window.location.href = "/services"}>
+            <button onClick={() => (window.location.href = "/services")}>
               Explore Services <ArrowRight size={17} />
             </button>
           </div>
@@ -257,12 +293,13 @@ const BookingHistory = () => {
           <div className="history-booking-list">
             {bookings.map((booking) => {
               const status = getStatus(booking.status);
-              const isPending =
-                (booking.status || "Pending").toLowerCase() === "pending";
+              const normalizedStatus = (booking.status || "Pending").toLowerCase();
+              const isPending = normalizedStatus === "pending";
+              const isCompleted = normalizedStatus === "completed";
+              const existingReview = reviewedBookings[booking.id];
 
               return (
                 <div className="history-booking-card" key={booking.id}>
-
                   <div className="booking-card-top">
                     <div className="booking-service-info">
                       <div className="service-icon">
@@ -282,7 +319,6 @@ const BookingHistory = () => {
                   </div>
 
                   <div className="booking-card-details">
-
                     <div className="booking-detail">
                       <CalendarDays size={18} />
                       <div>
@@ -314,8 +350,86 @@ const BookingHistory = () => {
                         <p>{booking.address}</p>
                       </div>
                     </div>
-
                   </div>
+
+                  {/* Inline Review Form for Completed Bookings */}
+                  {isCompleted && activeReviewId === booking.id && (
+                    <form
+                      onSubmit={(e) => handleSubmitReview(e, booking.id)}
+                      style={{
+                        marginTop: "14px",
+                        padding: "14px",
+                        borderRadius: "10px",
+                        border: "1px solid var(--border-color, #e2e8f0)",
+                        background: "var(--card-bg, rgba(0,0,0,0.02))",
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "8px",
+                          marginBottom: "10px",
+                        }}
+                      >
+                        <span style={{ fontWeight: 600, fontSize: "0.9rem" }}>
+                          Your Rating:
+                        </span>
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <button
+                            key={star}
+                            type="button"
+                            onClick={() => setRatingValue(star)}
+                            style={{
+                              background: "none",
+                              border: "none",
+                              cursor: "pointer",
+                              padding: "2px",
+                              color: star <= ratingValue ? "#f59e0b" : "#94a3b8",
+                            }}
+                            aria-label={`Rate ${star} stars`}
+                          >
+                            <Star
+                              size={20}
+                              fill={star <= ratingValue ? "#f59e0b" : "none"}
+                            />
+                          </button>
+                        ))}
+                      </div>
+
+                      <textarea
+                        rows={2}
+                        placeholder="Share your experience with this service (optional)..."
+                        value={commentText}
+                        onChange={(e) => setCommentText(e.target.value)}
+                        style={{
+                          width: "100%",
+                          padding: "8px 10px",
+                          borderRadius: "8px",
+                          border: "1px solid var(--border-color, #cbd5e1)",
+                          marginBottom: "10px",
+                          fontFamily: "inherit",
+                        }}
+                      />
+
+                      <div style={{ display: "flex", gap: "8px" }}>
+                        <button
+                          type="submit"
+                          className="button button-primary"
+                          disabled={submittingReview}
+                        >
+                          {submittingReview ? "Submitting..." : "Submit Review"}
+                        </button>
+                        <button
+                          type="button"
+                          className="cancel-booking-btn"
+                          onClick={() => setActiveReviewId(null)}
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </form>
+                  )}
 
                   <div className="booking-card-footer">
                     <span>
@@ -332,19 +446,40 @@ const BookingHistory = () => {
                           ? "Cancelling..."
                           : "Cancel Booking"}
                       </button>
+                    ) : isCompleted ? (
+                      existingReview ? (
+                        <span
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "5px",
+                            fontWeight: 600,
+                            color: "#f59e0b",
+                          }}
+                        >
+                          <Star size={16} fill="#f59e0b" /> Rated{" "}
+                          {existingReview.rating}/5
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          className="button button-primary"
+                          onClick={() => openReviewBox(booking.id)}
+                        >
+                          Rate Service
+                        </button>
+                      )
                     ) : (
                       <span className="booking-reference">
                         QuickServe Booking
                       </span>
                     )}
                   </div>
-
                 </div>
               );
             })}
           </div>
         )}
-
       </div>
     </div>
   );
