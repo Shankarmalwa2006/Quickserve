@@ -304,15 +304,28 @@ openAuth("login", "provider");
     const form = event.currentTarget;
     const formData = new FormData(form);
 
-    const bookingData = {
-      customer_name: formData.get("customerName")?.trim(),
-      phone: formData.get("phone")?.trim(),
-      service_name: selectedService?.name,
-      address: formData.get("address")?.trim(),
-      booking_date: formData.get("preferredDate"),
-      booking_time: null,
-    provider_id: selectedService?.provider_id
-    };
+    const token = localStorage.getItem("quickserve-token");
+const savedUser = JSON.parse(localStorage.getItem("quickserve-user") || "null");
+
+if (!token || !savedUser) {
+  setBookingMessage("Please log in as a customer to book a service.");
+  return;
+}
+
+if (savedUser.role !== "customer") {
+  setBookingMessage("Only customer accounts can book services.");
+  return;
+}
+
+const bookingData = {
+  customer_name: formData.get("customerName")?.trim(),
+  phone: formData.get("phone")?.trim(),
+  service_name: selectedService?.name,
+  address: formData.get("address")?.trim(),
+  booking_date: formData.get("preferredDate"),
+  booking_time: formData.get("preferredTime") || null,
+  provider_id: selectedService?.provider_id,
+};
 
       try {
         setBookingMessage("Submitting your booking...");
