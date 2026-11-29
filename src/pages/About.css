@@ -1,0 +1,245 @@
+.about-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+/* HERO */
+.about-hero {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 3rem;
+}
+
+.about-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: rgba(27, 94, 67, 0.1);
+  color: #1b5e43;
+  margin-bottom: 1.25rem;
+}
+
+.about-hero h1 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.about-hero h1 span {
+  color: #1b5e43;
+}
+
+.about-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  opacity: 0.82;
+  margin-bottom: 1.8rem;
+}
+
+.about-hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* STATS */
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 4rem;
+}
+
+.about-stat-card {
+  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08));
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.about-stat-card strong {
+  display: block;
+  font-size: 1.8rem;
+  color: #1b5e43;
+  margin-bottom: 0.25rem;
+}
+
+.about-stat-card span {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+/* STORY */
+.about-story {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  margin-bottom: 4.5rem;
+}
+
+.about-story-content h2 {
+  font-size: 1.9rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.about-story-content p {
+  line-height: 1.7;
+  opacity: 0.85;
+  margin-bottom: 1.5rem;
+}
+
+.about-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.about-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 500;
+}
+
+.about-checklist svg {
+  color: #1b5e43;
+  flex-shrink: 0;
+}
+
+.about-story-card {
+  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08));
+  border-radius: 20px;
+  padding: 2rem;
+}
+
+.about-story-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background: rgba(27, 94, 67, 0.12);
+  color: #1b5e43;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.2rem;
+}
+
+.about-story-card h3 {
+  margin-bottom: 0.6rem;
+}
+
+.about-story-card p {
+  line-height: 1.65;
+  opacity: 0.82;
+  margin-bottom: 1.25rem;
+}
+
+.about-location-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1b5e43;
+}
+
+/* VALUES */
+.about-values {
+  margin-bottom: 4.5rem;
+}
+
+.about-section-header {
+  text-align: center;
+  margin-bottom: 2.2rem;
+}
+
+.about-section-header h2 {
+  font-size: 2rem;
+  margin-top: 0.4rem;
+}
+
+.about-values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.about-value-card {
+  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08));
+  border-radius: 18px;
+  padding: 1.8rem;
+}
+
+.about-value-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(27, 94, 67, 0.12);
+  color: #1b5e43;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1rem;
+}
+
+.about-value-card h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.15rem;
+}
+
+.about-value-card p {
+  line-height: 1.65;
+  opacity: 0.82;
+}
+
+/* CTA */
+.about-cta {
+  text-align: center;
+  background: rgba(27, 94, 67, 0.08);
+  border: 1px solid rgba(27, 94, 67, 0.18);
+  border-radius: 22px;
+  padding: 3rem 1.5rem;
+}
+
+.about-cta h2 {
+  font-size: 1.9rem;
+  margin-bottom: 0.6rem;
+}
+
+.about-cta p {
+  opacity: 0.85;
+  margin-bottom: 1.5rem;
+}
+
+/* DARK THEME OVERRIDES */
+[data-theme="dark"] .about-badge,
+[data-theme="dark"] .about-hero h1 span,
+[data-theme="dark"] .about-stat-card strong,
+[data-theme="dark"] .about-checklist svg,
+[data-theme="dark"] .about-story-icon,
+[data-theme="dark"] .about-value-icon,
+[data-theme="dark"] .about-location-tag {
+  color: #4ade80;
+}
+
+[data-theme="dark"] .about-stat-card,
+[data-theme="dark"] .about-story-card,
+[data-theme="dark"] .about-value-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+  .about-story {
+    grid-template-columns: 1fr;
+  }
+}

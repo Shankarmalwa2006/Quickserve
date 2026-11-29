@@ -45,6 +45,10 @@
 import ProviderBookings from "./pages/provider/ProviderBookings";
 import Profile from "./pages/Profile.jsx";
 import ProviderProfile from "./pages/provider/ProviderProfile.jsx";
+import About from "./pages/About.jsx";
+import BecomeProvider from "./pages/BecomeProvider.jsx";
+import HowItWorks from "./pages/HowItWorks.jsx";
+import ForgotPassword from "./pages/ForgotPassword.jsx";
   
   
   function App() {
@@ -537,10 +541,18 @@ const bookingData = {
               }
               />
 
-              <Route
-  path="/admin/dashboard"
-  element={user?.role === "admin" ? <AdminDashboard /> : <Navigate to="/" replace />}
-/>
+          <Route
+          path="/admin/dashboard"
+          element={user?.role === "admin" ? <AdminDashboard /> : <Navigate to="/" replace />}
+          />
+
+        <Route path="/about" element={<About />} />
+
+        <Route path="/become-provider" element={<BecomeProvider openAuth={openAuth} />} />
+
+        <Route path="/how-it-works" element={<HowItWorks />} />
+
+        <Route path="/forgot-password" element={<ForgotPassword openAuth={openAuth} />} />
 
           </Routes>
 
@@ -1016,6 +1028,28 @@ const bookingData = {
                     </button>
                   </div>
                 </label>
+
+                {authMode === "login" && (
+                  <div style={{ textAlign: "right", marginTop: "-0.35rem" }}>
+                    <button
+                      type="button"
+                      style={{
+                        background: "none",
+                        border: "none",
+                        color: "#1b5e43",
+                        fontSize: "0.85rem",
+                        fontWeight: 600,
+                        cursor: "pointer",
+                      }}
+                      onClick={() => {
+                        closeAuth();
+                        navigate("/forgot-password");
+                      }}
+                    >
+                      Forgot password?
+                    </button>
+                  </div>
+                )}
 
                 {authMessage && (
                   <div className="auth-message" role="status">

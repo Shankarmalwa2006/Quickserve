@@ -45,13 +45,13 @@ function Navbar({
           Explore
         </NavLink>
 
-        <Link to="/#how-it-works" onClick={closeMobileMenu}>
-          How It Works
-        </Link>
+        <NavLink to="/how-it-works" onClick={closeMobileMenu}>
+        How It Works
+        </NavLink>
 
-        <Link to="/#about" onClick={closeMobileMenu}>
-          About
-        </Link>
+        <NavLink to="/about" onClick={closeMobileMenu}>
+        About
+        </NavLink>
       </nav>
 
       <div className="nav-actions">
@@ -165,15 +165,15 @@ function Navbar({
                 Sign Up
               </button>
 
-              <button
-                type="button"
+                <Link
+                to="/become-provider"
                 className="auth-provider-link"
-                onClick={() => openAuth("signup", "provider")}
-              >
+                onClick={closeMobileMenu}
+                >
                 <BriefcaseBusiness size={16} />
                 <span>Become a Provider</span>
-              </button>
-            </>
+                </Link>
+</>
           )}
         </div>
 
