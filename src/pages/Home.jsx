@@ -14,6 +14,12 @@ import {
   Phone,
 } from "lucide-react";
 
+import {
+  getCategoryImage,
+  getServiceImage,
+  handleImageError,
+} from "../utils/serviceImages";
+
 function Home({
   searchQuery,
   setSearchQuery,
@@ -215,9 +221,8 @@ function Home({
             </a>
           </div>
 
-          <div className="category-grid">
+    <div className="category-grid">
             {categories.map((category) => {
-              const Icon = category.icon;
               const isActive = activeCategory === category.name;
 
               return (
@@ -233,9 +238,14 @@ function Home({
                   }}
                   aria-pressed={isActive}
                 >
-                  <span className="category-icon">
-                    <Icon size={24} />
-                  </span>
+                  <div className="category-thumb">
+                    <img
+                      src={getCategoryImage(category.name)}
+                      alt={category.name}
+                      loading="lazy"
+                      onError={handleImageError}
+                    />
+                  </div>
 
                   <span className="category-name">{category.name}</span>
 
@@ -281,61 +291,63 @@ function Home({
               </button>
             ))}
           </div>
-            
-                      <div className="service-results-heading">
-          <div>
-            <h3>
-              {location.trim()
-                ? `Services available in ${location}`
-                : "Explore Our Services"}
-            </h3>
 
-            <p>
-              {filteredServices.length} services found
-              {location.trim() ? ` in ${location}` : ""}
-            </p>
+          <div className="service-results-heading">
+            <div>
+              <h3>
+                {location.trim()
+                  ? `Services available in ${location}`
+                  : "Explore Our Services"}
+              </h3>
+
+              <p>
+                {filteredServices.length} services found
+                {location.trim() ? ` in ${location}` : ""}
+              </p>
+            </div>
           </div>
-          </div>
+
           {filteredServices.length > 0 ? (
             <div className="service-grid">
-              {filteredServices.map((service) => {
-                const Icon = service.icon;
+              {filteredServices.map((service) => (
+                <article className="service-card" key={service.id}>
+                  <div className="service-image">
+                    <img
+                      src={getServiceImage(service)}
+                      alt={service.name}
+                      className="service-card-photo"
+                      loading="lazy"
+                      onError={handleImageError}
+                    />
 
-                return (
-                  <article className="service-card" key={service.id}>
-                    <div className={`service-image ${service.color}`}>
-                      {service.popular && (
-                        <span className="popular-badge">POPULAR</span>
-                      )}
+                    {service.popular && (
+                      <span className="popular-badge">POPULAR</span>
+                    )}
 
-                      <div className="service-main-icon">
-                        <Icon size={43} strokeWidth={1.8} />
-                      </div>
+                    <span className="service-category-tag">
+                      {service.category}
+                    </span>
+                  </div>
 
-                      <span className="service-category-tag">
-                        {service.category}
-                      </span>
+                  <div className="service-card-body">
+                    <div className="service-rating">
+                      <Star size={15} fill="currentColor" />
+                      <strong>{service.rating}</strong>
+                      <span>({service.reviews} reviews)</span>
                     </div>
 
-                    <div className="service-card-body">
-                      <div className="service-rating">
-                        <Star size={15} fill="currentColor" />
-                        <strong>{service.rating}</strong>
-                        <span>({service.reviews} reviews)</span>
-                      </div>
+                    <h3>{service.name}</h3>
 
-                      <h3>{service.name}</h3>
+                    <p className="service-description">
+                      {service.description}
+                    </p>
 
-                      <p className="service-description">
-                        {service.description}
-                      </p>
+                    <div className="service-duration">
+                      <Clock size={15} />
+                      <span>{service.duration}</span>
+                    </div>
 
-                      <div className="service-duration">
-                        <Clock size={15} />
-                        <span>{service.duration}</span>
-                      </div>
-
-                     <div className="service-card-bottom">
+                    <div className="service-card-bottom">
                       <div className="service-price">
                         <small>Starting from</small>
 
@@ -365,10 +377,9 @@ function Home({
                         </button>
                       </div>
                     </div>
-                    </div>
-                  </article>
-                );
-              })}
+                  </div>
+                </article>
+              ))}
             </div>
           ) : (
             <div className="empty-state">

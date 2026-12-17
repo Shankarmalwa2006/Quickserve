@@ -4,7 +4,7 @@
 :root,
 [data-theme="light"] {
 
-  /* Backgrounds */
+  /* Backgrounds */      
   --bg: #F7F4ED;
   --bg-secondary: #EAEFE7;
   --surface: #FFFFFF;
@@ -3711,4 +3711,99 @@ svg {
 .auth-nav-signup:hover {
   filter: brightness(0.92);
   transform: translateY(-2px);
+}
+
+
+/* =========================================
+   VISUAL UPGRADE: REAL SERVICE PHOTOGRAPHS
+========================================= */
+
+/* Category Cards with Real Thumbnails */
+.category-card {
+  padding: 12px 14px;
+  min-height: 84px;
+  gap: 12px;
+}
+
+.category-thumb {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-secondary);
+}
+
+.category-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.category-card:hover .category-thumb img {
+  transform: scale(1.08);
+}
+
+.category-active .category-thumb {
+  border-color: var(--primary);
+}
+
+/* Service Cards with Real Photographs */
+.service-image {
+  position: relative;
+  width: 100%;
+  height: 205px;
+  min-height: 205px;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  display: block;
+}
+
+/* Remove old decorative icon circles */
+.service-image::before,
+.service-image::after {
+  display: none;
+}
+
+.service-card-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.service-card:hover .service-card-photo {
+  transform: scale(1.06);
+}
+
+/* Subtle gradient at bottom so category tag stays crisp on any photo */
+.service-image .popular-badge,
+.service-image .service-category-tag {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+/* Mobile adjustments */
+@media (max-width: 760px) {
+  .category-card {
+    padding: 10px;
+    min-height: 74px;
+    gap: 10px;
+  }
+
+  .category-thumb {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+  }
+
+  .service-image {
+    height: 185px;
+    min-height: 185px;
+  }
 }
