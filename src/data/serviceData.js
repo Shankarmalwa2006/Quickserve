@@ -6,6 +6,7 @@ import {
   Wind,
   Hammer,
   Paintbrush,
+  ShieldCheck,
 } from "lucide-react";
 
 export const categories = [
@@ -16,6 +17,7 @@ export const categories = [
   { name: "AC Repair", icon: Wind },
   { name: "Carpentry", icon: Hammer },
   { name: "Painting", icon: Paintbrush },
+  { name: "Cybercafe", icon: ShieldCheck },
 ];
 
 export const initialServices = [

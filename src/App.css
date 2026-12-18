@@ -3807,3 +3807,110 @@ svg {
     min-height: 185px;
   }
 }
+
+/* =========================================
+   SERVICE CARD DARK/LIGHT & LAYOUT FIX
+========================================= */
+
+.service-grid .service-card {
+  padding: 0;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-grid .service-image {
+  width: 100%;
+  height: 205px;
+  margin: 0;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.service-grid .service-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.service-grid .service-rating strong,
+.service-grid .service-card-body h3,
+.service-grid .service-price strong {
+  color: var(--text);
+}
+
+.service-grid .service-description {
+  color: var(--text-secondary);
+}
+
+.service-grid .service-duration {
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.service-grid .service-card-bottom {
+  margin-top: auto;
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.service-grid .service-price {
+  flex-shrink: 0;
+}
+
+.service-grid .service-price strong {
+  font-size: 20px;
+}
+
+.service-grid .service-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.service-grid .provider-details-btn {
+  flex: initial;
+  min-height: 38px;
+  padding: 0 12px;
+  background: var(--bg-secondary);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.service-grid .provider-details-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.service-grid .service-book-btn {
+  flex: initial;
+  min-height: 38px;
+  padding: 0 14px;
+  background: var(--primary);
+  color: #ffffff;
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.service-grid .service-book-btn:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+[data-theme="dark"] .service-grid .service-book-btn {
+  color: #122321;
+}

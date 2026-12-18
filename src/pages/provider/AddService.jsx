@@ -100,6 +100,7 @@ const AddService = ({ onLogout }) => {
     <option value="AC Repair">AC Repair</option>
     <option value="Carpentry">Carpentry</option>
     <option value="Painting">Painting</option>
+    <option value="cybercafe">Cybercafe</option>  
   </select>
 
   <label>Service Description</label>

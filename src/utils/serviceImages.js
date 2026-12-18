@@ -7,6 +7,7 @@ import cleaningImg from "../assets/images/categories/cleaning.jpg";
 import acRepairImg from "../assets/images/categories/ac-repair.jpg";
 import carpentryImg from "../assets/images/categories/carpentry.jpg";
 import paintingImg from "../assets/images/categories/painting.jpg";
+import cybercafeImg from "../assets/images/categories/cybercafe.jpg";
 
 // Category name -> Photo mapping
 export const CATEGORY_IMAGES = {
@@ -19,6 +20,7 @@ export const CATEGORY_IMAGES = {
   "ac repair": acRepairImg,
   carpentry: carpentryImg,
   painting: paintingImg,
+  cybercafe: cybercafeImg,
 };
 
 export function getCategoryImage(categoryName = "") {
@@ -62,6 +64,10 @@ export function getServiceImage(service) {
   }
   if (name.includes("paint") || name.includes("wall")) {
     return paintingImg;
+  }
+
+  if (name.includes("cyber") || name.includes("cafe")) {
+    return cybercafeImg;
   }
 
   // 4. Safe fallback
