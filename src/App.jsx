@@ -39,9 +39,9 @@
   import BookingHistory from "./pages/BookingHistory.jsx";
    import { Routes, Route , Navigate} from "react-router-dom";
   import ProviderDashboard from "./pages/provider/ProviderDashboard.jsx";
-    import { useNavigate } from "react-router-dom";
-    import AddService from "./pages/provider/AddService";
-    import MyServices from "./pages/provider/MyServices";
+  import { useNavigate } from "react-router-dom";
+  import AddService from "./pages/provider/AddService";
+  import MyServices from "./pages/provider/MyServices";
 import ProviderBookings from "./pages/provider/ProviderBookings";
 import Profile from "./pages/Profile.jsx";
 import ProviderProfile from "./pages/provider/ProviderProfile.jsx";
@@ -49,6 +49,7 @@ import About from "./pages/About.jsx";
 import BecomeProvider from "./pages/BecomeProvider.jsx";
 import HowItWorks from "./pages/HowItWorks.jsx";
 import ForgotPassword from "./pages/ForgotPassword.jsx";
+import PaymentSettings from "./pages/provider/PaymentSettings";
   
   
   function App() {
@@ -553,6 +554,8 @@ const bookingData = {
         <Route path="/how-it-works" element={<HowItWorks />} />
 
         <Route path="/forgot-password" element={<ForgotPassword openAuth={openAuth} />} />
+
+        <Route path="/provider/payment-settings" element={<PaymentSettings />} />
 
           </Routes>
 
